@@ -3,16 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHELBY STORE | شلبي ستور</title>
+    
+    <!-- 7. وسم الـ SEO ومشاركة Open Graph الفاخرة -->
+    <title>SHELBY STORE | شلبي ستور - الأناقة والفخامة</title>
+    <meta name="description" content="متجر شلبي ستور الفاخر - وجهتك الأولى لأرقى العطور، الهدايا، واكسسوارات العناية بالبشرة بجودة ملكية وتوصيل سريع في مصر.">
+    <meta name="keywords" content="شلبي ستور, عطور فاخرة, بوكسات هدايا, ميك أب, عناية بالبشرة, shelby store">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hsalaby-store.firebaseapp.com/">
+    <meta property="og:title" content="SHELBY STORE | شلبي ستور - الأناقة والفخامة">
+    <meta property="og:description" content="اكتشف تشكيلتنا الفاخرة من المنتجات الملكية مع عروض حصرية وتوصيل لكافة المحافظات.">
+    <meta property="og:image" content="https://hsalaby-store.firebaseapp.com/assets/og-image.webp"> <!-- يفضل رفع الصورة بصيغة webp لسرعة التحميل -->
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:ital,wght=1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         :root {
             --main-bg: #050505;
-            --card-bg: rgba(17, 17, 17, 0.85);
+            --card-bg: rgba(17, 17, 17, 0.9);
             --gold-royal: #C9A227;
             --gold-glow: #F5D77A;
             --white-premium: #F8F6F0;
             --gray-noble: #8A8A8A;
+            --overlay-bg: rgba(0, 0, 0, 0.8);
         }
 
         * {
@@ -28,7 +43,7 @@
             overflow-x: hidden;
         }
 
-        /* دخلة نتفلكس الفاخرة */
+        /* 8. تأثيرات تنقل ودخلة نتفلكس الفاخرة */
         #splash-screen {
             position: fixed;
             top: 0;
@@ -40,7 +55,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 1s ease-out, visibility 1s;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
         }
 
         .netflix-animation {
@@ -50,7 +65,7 @@
             letter-spacing: 6px;
             text-transform: uppercase;
             font-style: italic;
-            animation: zoomOutBlur 3.5s forwards;
+            animation: zoomOutBlur 3s forwards;
             text-shadow: 0 0 20px rgba(201, 162, 39, 0.6);
         }
 
@@ -58,20 +73,36 @@
             0% { transform: scale(0.6); filter: blur(10px); opacity: 0; }
             30% { transform: scale(1); filter: blur(0); opacity: 1; }
             70% { transform: scale(1.05); filter: blur(0); opacity: 1; letter-spacing: 10px; }
-            100% { transform: scale(1.2); filter: blur(5px); opacity: 0; }
+            100% { transform: scale(1.15); filter: blur(5px); opacity: 0; }
         }
 
-        /* الهيدر الفاخر */
+        /* 1. الهيدر وشريط البحث */
         header {
             background-color: var(--main-bg);
             border-bottom: 1px solid rgba(201, 162, 39, 0.2);
-            padding: 1.5rem 5%;
+            padding: 1rem 5%;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 15px;
             position: sticky;
             top: 0;
             z-index: 100;
+        }
+
+        @media(min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1.5rem 5%;
+            }
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
         }
 
         .logo {
@@ -82,17 +113,41 @@
             font-weight: bold;
         }
 
-        nav a {
-            color: var(--white-premium);
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 0.95rem;
-            font-weight: 300;
-            transition: color 0.3s;
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
         }
 
-        nav a:hover {
-            color: var(--gold-glow);
+        .search-input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 10px 40px 10px 15px;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-royal);
+            box-shadow: 0 0 10px rgba(201, 162, 39, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-royal);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
         .cart-btn {
@@ -103,6 +158,10 @@
             cursor: pointer;
             transition: all 0.3s;
             border-radius: 4px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .cart-btn:hover {
@@ -111,7 +170,43 @@
             box-shadow: 0 0 10px var(--gold-glow);
         }
 
-        /* الأقسام المحددة بالكامل */
+        .cart-count {
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* 1. بانر العروض المميزة */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop') center/cover;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+        }
+
+        .hero-banner h1 {
+            color: var(--gold-royal);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero-banner p {
+            color: var(--white-premium);
+            font-size: 1rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* قائمة فئات المنتجات */
         .categories-nav {
             display: flex;
             justify-content: flex-start;
@@ -124,9 +219,7 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .categories-nav::-webkit-scrollbar {
-            display: none;
-        }
+        .categories-nav::-webkit-scrollbar { display: none; }
 
         .cat-chip {
             background: none;
@@ -138,7 +231,6 @@
             transition: all 0.3s;
             font-size: 0.9rem;
             display: inline-block;
-            flex-shrink: 0;
         }
 
         .cat-chip.active, .cat-chip:hover {
@@ -147,18 +239,11 @@
             background: rgba(201, 162, 39, 0.05);
         }
 
-        .main-container {
-            padding: 40px 5%;
-            min-height: 50vh;
-        }
+        .main-container { padding: 40px 5%; min-height: 50vh; }
+        .section-title { color: var(--gold-royal); margin-bottom: 25px; font-weight: 700; border-right: 3px solid var(--gold-royal); padding-right: 10px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
 
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 30px;
-        }
-
-        /* كروت المنتجات والحركات الناعمة */
+        /* كروت العرض الفاخرة */
         .product-card {
             background: var(--card-bg);
             backdrop-filter: blur(10px);
@@ -168,20 +253,13 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s, border-color 0.4s;
-            transform: translateY(30px);
-            opacity: 0;
-            animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-
-        @keyframes slideUp {
-            to { transform: translateY(0); opacity: 1; }
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
         }
 
         .product-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(201, 162, 39, 0.12);
-            border-color: rgba(201, 162, 39, 0.25);
+            box-shadow: 0 10px 25px rgba(201, 162, 39, 0.15);
         }
 
         .product-image-container {
@@ -193,79 +271,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            border-bottom: 1px solid rgba(255,255,255,0.02);
         }
 
-        .product-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
 
-        .product-card:hover img {
-            transform: scale(1.04) rotate(0.5deg);
-        }
-
-        /* بديل الصورة شلبي ستور النصي */
-        .shelby-placeholder {
-            font-family: 'Playfair Display', serif;
-            color: rgba(201, 162, 39, 0.3);
-            font-size: 1.5rem;
-            text-align: center;
-            font-style: italic;
-            letter-spacing: 2px;
-            font-weight: bold;
-            animation: subtleGlow 3s infinite alternate;
-        }
-
-        @keyframes subtleGlow {
-            from { text-shadow: 0 0 5px rgba(201,162,39,0); }
-            to { text-shadow: 0 0 10px rgba(201,162,39,0.2); }
-        }
-
-        .product-info {
-            margin-top: 15px;
-        }
-
-        .product-name {
-            font-size: 1.1rem;
-            color: var(--white-premium);
-            margin-bottom: 8px;
-            font-weight: 400;
-        }
-
-        .product-desc {
-            font-size: 0.85rem;
-            color: var(--gray-noble);
-            margin-bottom: 12px;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .price-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-
-        .current-price {
-            color: var(--gold-royal);
-            font-weight: 700;
-            font-size: 1.25rem;
-        }
-
-        .old-price {
-            color: var(--gray-noble);
-            text-decoration: line-through;
-            font-size: 0.9rem;
-        }
-
+        .product-info { margin-top: 15px; }
+        .product-name { font-size: 1.1rem; color: var(--white-premium); margin-bottom: 8px; font-weight: 600; }
+        .price-container { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .current-price { color: var(--gold-royal); font-weight: 700; font-size: 1.25rem; }
+        .old-price { color: var(--gray-noble); text-decoration: line-through; font-size: 0.9rem; }
+        
         .buy-btn {
             width: 100%;
             background: #000;
@@ -274,61 +290,165 @@
             padding: 12px;
             cursor: pointer;
             font-weight: 700;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
             border-radius: 4px;
-            letter-spacing: 0.5px;
         }
 
-        .buy-btn:hover {
-            background: var(--gold-royal);
-            color: #000;
-            box-shadow: 0 0 15px var(--gold-glow);
+        .buy-btn:hover { background: var(--gold-royal); color: #000; }
+
+        /* 2. نافذة تفاصيل المنتج (Product Modal) */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--overlay-bg);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
         }
 
-        .no-products-msg {
-            text-align: center;
-            color: var(--gray-noble);
-            padding: 40px;
+        .modal-content {
+            background: #0f0f0f;
+            border: 1px solid var(--gold-royal);
+            border-radius: 8px;
+            max-width: 800px;
             width: 100%;
-            grid-column: 1 / -1;
-            font-weight: 300;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
         }
 
-        /* الفوتر وسياسة الخصوصية */
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.03);
-            padding: 40px 5%;
-            background: #020202;
-            margin-top: 60px;
-            font-size: 0.9rem;
+        .close-modal {
+            position: absolute;
+            top: 15px; left: 15px;
+            font-size: 1.8rem;
             color: var(--gray-noble);
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-
-        .footer-links a {
-            color: var(--white-premium);
-            text-decoration: none;
-            display: block;
-            margin-bottom: 12px;
+            cursor: pointer;
             transition: color 0.3s;
         }
 
-        .footer-links a:hover {
-            color: var(--gold-royal);
+        .close-modal:hover { color: #fff; }
+
+        .product-details-view {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
         }
+
+        @media(min-width: 768px) {
+            .product-details-view { grid-template-columns: 1fr 1fr; }
+        }
+
+        .details-img-wrap { width: 100%; height: 350px; background: #000; border-radius: 6px; overflow: hidden; }
+        .details-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .details-info-wrap h2 { color: var(--gold-royal); margin-bottom: 15px; }
+        .details-desc { color: var(--gray-noble); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6; }
+        
+        .stock-badge {
+            background: rgba(201, 162, 39, 0.1);
+            color: var(--gold-glow);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .qty-btn {
+            background: #000; border: 1px solid var(--gray-noble);
+            color: #fff; width: 35px; height: 35px; cursor: pointer; border-radius: 4px;
+        }
+
+        .qty-input {
+            width: 50px; height: 35px; text-align: center; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--gray-noble); color: #fff; font-weight: bold; border-radius: 4px;
+        }
+
+        /* 3. شريط السلة الجانبي */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; left: -100%; width: 100%; max-width: 400px; height: 100%;
+            background: #0a0a0a; border-right: 1px solid rgba(201, 162, 39, 0.2);
+            z-index: 1050; transition: left 0.4s ease; padding: 25px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .cart-sidebar.open { left: 0; }
+
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+        .cart-items-list { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+        
+        .cart-item {
+            display: flex; gap: 15px; background: rgba(255,255,255,0.02); padding: 10px;
+            border-radius: 4px; margin-bottom: 12px; align-items: center;
+        }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-size: 0.95rem; font-weight: 600; }
+        .cart-item-price { color: var(--gold-royal); font-size: 0.9rem; }
+        
+        .remove-item { color: #ff4d4d; cursor: pointer; background: none; border: none; }
+
+        .cart-footer { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 15px; }
+        
+        .checkout-btn {
+            width: 100%; background: var(--gold-royal); color: #000; padding: 14px;
+            border: none; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 1rem;
+        }
+
+        /* 3 & 4. صفحة واجهة الدفع وإتمام الطلب (Checkout View) */
+        #checkout-view { display: none; }
+        .checkout-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 20px; }
+        @media(min-width: 992px) { .checkout-grid { grid-template-columns: 1.51fr 1fr; } }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--gray-noble); }
+        .form-control {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 162, 39, 0.3); color: #fff; border-radius: 4px; outline: none;
+        }
+        .form-control:focus { border-color: var(--gold-royal); }
+
+        .payment-methods-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        .payment-option {
+            border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 6px;
+            cursor: pointer; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.01);
+        }
+        .payment-option.selected { border-color: var(--gold-royal); background: rgba(201,162,39,0.05); }
+
+        /* 6. صفحات الثقة والسياسات */
+        .trust-sections {
+            background: #0a0a0a; padding: 50px 5%; margin-top: 60px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+        .trust-box { text-align: center; padding: 20px; }
+        .trust-box i { font-size: 2.5rem; color: var(--gold-royal); margin-bottom: 15px; }
+        .trust-box h4 { margin-bottom: 10px; font-size: 1.1rem; color: var(--white-premium); }
+        .trust-box p { color: var(--gray-noble); font-size: 0.85rem; line-height: 1.5; }
+
+        footer { border-top: 1px solid rgba(255, 255, 255, 0.03); padding: 40px 5%; background: #020202; color: var(--gray-noble); font-size: 0.9rem; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .footer-links a { color: var(--white-premium); text-decoration: none; display: block; margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--gold-royal); }
     </style>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, onSnapshot, doc, updateDoc, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // كود الاتصال الحقيقي بقاعدة بياناتك الخاصة
         const firebaseConfig = {
             apiKey: "AIzaSyAki3GhswS9ge2WsyMXD45QesHZtyaulm8",
             authDomain: "hsalaby-store.firebaseapp.com",
@@ -342,146 +462,513 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        // متغيرات النظام الداخلي
+        let allProducts = [];
+        let cart = JSON.parse(localStorage.getItem('shelby_cart')) || [];
+        let selectedProduct = null;
+        let activeCategory = 'all';
+
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
-                splash.style.opacity = '0';
-                setTimeout(() => splash.style.display = 'none', 1000);
-            }, 3500);
+                if(splash) {
+                    splash.style.opacity = '0';
+                    setTimeout(() => splash.style.display = 'none', 800);
+                }
+            }, 3000);
 
-            // احتساب الزيارة الحقيقية لعداد تحليلات لوحة التحكم
+            // تسجيل زيارة المتجر بالتحليلات لـ Admin
             const statsRef = doc(db, "analytics", "store_stats");
             updateDoc(statsRef, { totalViews: increment(1) }).catch(() => {});
             
-            loadLiveProducts('all');
+            fetchLiveProducts();
+            updateCartUI();
         });
 
-        let currentActiveCategory = 'all';
-
-        function loadLiveProducts(filterCat) {
-            currentActiveCategory = filterCat;
-            
-            // تحديث تصميم الأزرار النشطة للتشيبس بقائمة الأقسام
-            document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
-            const activeBtn = document.querySelector(`[onclick="filterCategory('${filterCat}')"]`);
-            if(activeBtn) activeBtn.classList.add('active');
-
-            const wrapper = document.getElementById('products-wrapper');
-            
+        // جلب المنتجات بشكل حي ومباشر
+        function fetchLiveProducts() {
             onSnapshot(collection(db, "products"), (snapshot) => {
-                wrapper.innerHTML = '';
-                let hasProducts = false;
-
-                snapshot.forEach((docSnap) => {
-                    const p = docSnap.data();
-                    const pId = docSnap.id;
-                    
-                    // 1. الفحص الذكي: لو المنتج حالته مخفية/نفذت أو كميته بالكامل 0 لا يظهر للزبون نهائياً
-                    if(p.status === 'out' || parseInt(p.stock) <= 0) return;
-                    
-                    if(filterCat !== 'all' && p.category !== filterCat) return;
-                    hasProducts = true;
-
-                    const card = document.createElement('div');
-                    card.className = 'product-card';
-                    
-                    let imageArea = p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div class="shelby-placeholder">SHELBY STORE</div>`;
-                    let oldPriceArea = p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : '';
-                    let descriptionArea = p.desc ? `<p class="product-desc">${p.desc}</p>` : '';
-
-                    card.innerHTML = `
-                        <div class="product-image-container">${imageArea}</div>
-                        <div class="product-info">
-                            <h3 class="product-name">${p.name}</h3>
-                            ${descriptionArea}
-                            <div class="price-container">
-                                <span class="current-price">${p.price} ج.م</span>
-                                ${oldPriceArea}
-                            </div>
-                            <button class="buy-btn" onclick="orderViaWhatsApp('${pId}', '${p.name}', '${p.price}')">اطلب عبر واتساب</button>
-                        </div>
-                    `;
-                    wrapper.appendChild(card);
+                allProducts = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    // الفلترة التلقائية للمخفي والمنفذ
+                    if(data.status !== 'out' && parseInt(data.stock) > 0) {
+                        allProducts.push({ id: docSnap.id, ...data });
+                    }
                 });
-
-                if(!hasProducts) {
-                    wrapper.innerHTML = `<div class="no-products-msg">لا توجد منتجات متوفرة حالياً في هذا القسم.</div>`;
-                }
+                renderProducts();
             });
         }
-        window.filterCategory = loadLiveProducts;
 
-        window.orderViaWhatsApp = function(id, name, price) {
-            // تسجيل إحصائيات الأكثر طلباً للوحة التحكم
-            const prodRef = doc(db, "products", id);
-            updateDoc(prodRef, { totalOrders: increment(1) }).catch(() => {});
+        // عرض المنتجات بالواجهة مع البحث والفلترة
+        function renderProducts() {
+            const wrapper = document.getElementById('products-wrapper');
+            const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+            wrapper.innerHTML = '';
+            let count = 0;
 
-            // 2. تحسين تجربة العميل: التحقق من وجود اسم مخزن مسبقاً لمنع النوافذ المنبثقة المزعجة
-            let customerName = localStorage.getItem('shelby_customer_name');
-            if (!customerName) {
-                customerName = prompt("مرحباً بك في شلبي ستور! فضلاً اكتب الاسم الكريم لتأكيد طلبك وتجهيزه باسمك الفاخر:");
-                if(customerName && customerName.trim() !== "") {
-                    localStorage.setItem('shelby_customer_name', customerName.trim());
-                } else {
-                    customerName = "عميل مميز";
-                }
+            allProducts.forEach(p => {
+                if(activeCategory !== 'all' && p.category !== activeCategory) return;
+                if(searchTerm && !p.name.toLowerCase().includes(searchTerm)) return;
+
+                count++;
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openProductModal(p);
+
+                let imageArea = p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div style="color:var(--gold-royal); font-style:italic;">SHELBY STORE</div>`;
+                let oldPriceArea = p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : '';
+
+                card.innerHTML = `
+                    <div class="product-image-container">${imageArea}</div>
+                    <div class="product-info">
+                        <h3 class="product-name">${p.name}</h3>
+                        <div class="price-container">
+                            <span class="current-price">${p.price} ج.م</span>
+                            ${oldPriceArea}
+                        </div>
+                        <button class="buy-btn" onclick="event.stopPropagation(); openProductModalById('${p.id}')">عرض التفاصيل</button>
+                    </div>
+                `;
+                wrapper.appendChild(card);
+            });
+
+            if(count === 0) {
+                wrapper.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--gray-noble); padding:40px;">لا توجد معروضات تطابق بحثك حالياً.</div>`;
             }
-            
-            // تسجيل بيانات العميل وربطه بعداد قاعدة بيانات لوحة الإدارة
-            const date = new Date();
-            const currentMonthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-            
-            const custRef = doc(db, "customers", `${customerName}_${currentMonthYear}`);
-            setDoc(custRef, { 
-                name: customerName, 
-                orderCount: increment(1),
-                period: currentMonthYear,
-                year: String(date.getFullYear())
-            }, { merge: true }).catch(() => {});
-
-            const phoneNumber = "201200000000"; // ضع رقمك الحقيقي هنا بالترميز الدولي لاستقبال الرسائل
-            const message = `طلب جديد من متجر شلبي ستور الفاخر %0Aالاسم: ${customerName}%0Aالمنتج: ${name}%0Aالسعر: ${price} ج.م`;
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
+
+        // التحكم بالنوافذ والسلة
+        window.filterCategory = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts();
+        };
+
+        window.triggerSearch = function() { renderProducts(); };
+
+        // 2. فتح نافذة تفاصيل منتج معين
+        window.openProductModal = function(product) {
+            selectedProduct = product;
+            document.getElementById('modal-img').src = product.img || '';
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-desc').innerText = product.desc || 'لا يوجد وصف تفصيلي متوفر حالياً لهذا المنتج الملكي الفاخر.';
+            document.getElementById('modal-price').innerText = `${product.price} ج.م`;
+            document.getElementById('modal-old-price').innerText = product.oldPrice ? `${product.oldPrice} ج.م` : '';
+            document.getElementById('modal-stock').innerText = `المتاح بالمخزن: ${product.stock} قطع فقط`;
+            document.getElementById('qty-val').value = 1;
+            document.getElementById('product-modal').style.display = 'flex';
+        };
+
+        window.openProductModalById = function(id) {
+            const p = allProducts.find(item => item.id === id);
+            if(p) window.openProductModal(p);
+        };
+
+        window.closeProductModal = function() {
+            document.getElementById('product-modal').style.display = 'none';
+        };
+
+        window.changeQty = function(amount) {
+            let input = document.getElementById('qty-val');
+            let current = parseInt(input.value) + amount;
+            if(current >= 1 && current <= parseInt(selectedProduct.stock)) {
+                input.value = current;
+            }
+        };
+
+        // 3. إدارة كود السلة
+        window.addToCart = function() {
+            let qty = parseInt(document.getElementById('qty-val').value);
+            let existing = cart.find(item => item.id === selectedProduct.id);
+
+            if(existing) {
+                existing.qty = Math.min(existing.qty + qty, selectedProduct.stock);
+            } else {
+                cart.push({
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    price: selectedProduct.price,
+                    img: selectedProduct.img,
+                    qty: qty,
+                    maxStock: selectedProduct.stock
+                });
+            }
+            localStorage.setItem('shelby_cart', JSON.stringify(cart));
+            updateCartUI();
+            closeProductModal();
+            window.toggleCart(true);
+        };
+
+        window.toggleCart = function(open) {
+            const side = document.getElementById('cart-sidebar');
+            if(open) side.classList.add('open');
+            else side.classList.remove('open');
+        };
+
+        window.updateCartQty = function(id, delta) {
+            let item = cart.find(i => i.id === id);
+            if(item) {
+                item.qty += delta;
+                if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+                else if(item.qty > item.maxStock) item.qty = item.maxStock;
+            }
+            localStorage.setItem('shelby_cart', JSON.stringify(cart));
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items-list');
+            const countBadges = document.querySelectorAll('.cart-count');
+            list.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                count += item.qty;
+
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <img src="${item.img || ''}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${item.price} ج.م</div>
+                        <div style="margin-top:5px; display:flex; align-items:center; gap:5px;">
+                            <button class="qty-btn" style="width:22px; height:22px;" onclick="updateCartQty('${item.id}', -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" style="width:22px; height:22px;" onclick="updateCartQty('${item.id}', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="updateCartQty('${item.id}', -${item.qty})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                list.appendChild(item);
+                list.appendChild(row);
+            });
+
+            countBadges.forEach(b => b.innerText = count);
+            document.getElementById('cart-total-val').innerText = `${total} ج.م`;
+            document.getElementById('checkout-total-val').innerText = `${total} ج.م`;
+            
+            // تحديث جدول مراجعة الفاتورة في صفحة الدفع
+            const summary = document.getElementById('checkout-summary-list');
+            if(summary) {
+                summary.innerHTML = cart.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>${i.name} (×${i.qty})</span><span>${i.price * i.qty} ج.م</span></div>`).join('');
+            }
+        }
+
+        // 3 & 4. التنقل لصفحة الدفع والشحن وإرسال البيانات للواتساب وقاعدة البيانات
+        window.showCheckoutView = function() {
+            if(cart.length === 0) {
+                alert("سلتك الفاخرة فارغة حالياً!");
+                return;
+            }
+            window.toggleCart(false);
+            document.getElementById('store-front-view').style.display = 'none';
+            document.getElementById('checkout-view').style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+
+        window.hideCheckoutView = function() {
+            document.getElementById('checkout-view').style.display = 'none';
+            document.getElementById('store-front-view').style.display = 'block';
+        };
+
+        let selectedPaymentMethod = 'cod';
+        window.selectPayment = function(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            const infoBox = document.getElementById('wallet-info-box');
+            if(method === 'wallet') {
+                infoBox.style.display = 'block';
+            } else {
+                infoBox.style.display = 'none';
+            }
+        };
+
+        window.submitOrder = async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const gov = document.getElementById('cust-gov').value;
+            const address = document.getElementById('cust-address').value.trim();
+
+            if(!name || !phone || !address) {
+                alert("فضلاً اكمل بيانات الشحن الأساسية لتجهيز طلبك.");
+                return;
+            }
+
+            // احتساب إجمالي الفاتورة
+            let totalVal = 0;
+            let itemsString = "";
+            cart.forEach(i => {
+                totalVal += i.price * i.qty;
+                itemsString += `• ${i.name} (الكمية: ${i.qty})\\n`;
+            });
+
+            // تحديث بيانات وإحصائيات العميل بقاعدة البيانات
+            const date = new Date();
+            const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+            const orderId = `S_ORD_${Date.now()}`;
+
+            try {
+                // حفظ الطلب حياً بلوحة الإدارة لربطه ببرنامج الحسابات والأرباح والأكثر طلباً
+                await setDoc(doc(db, "orders", orderId), {
+                    id: orderId,
+                    customerName: name,
+                    phone: phone,
+                    governorate: gov,
+                    address: address,
+                    items: cart,
+                    total: totalVal,
+                    payment: selectedPaymentMethod,
+                    status: "pending",
+                    date: date.toISOString()
+                });
+
+                // ربط إحصائيات العميل الوفي
+                await setDoc(doc(db, "customers", `${name}_${monthStr}`), {
+                    name: name,
+                    orderCount: increment(1),
+                    period: monthStr,
+                    year: String(date.getFullYear())
+                }, { merge: true });
+
+                // تجهيز رسالة الواتساب الفاخرة
+                let paymentText = selectedPaymentMethod === 'cod' ? 'كاش عند الاستلام' : 'محفظة إلكترونية (فودافون كاش/انستاباي)';
+                let whatsappMsg = `*طلب جديد من متجر شلبي ستور الفاخر* 👑%0A%0A`;
+                whatsappMsg += `*رقم الطلب:* ${orderId}%0A`;
+                whatsappMsg += `*الاسم:* ${name}%0A`;
+                whatsappMsg += `*التليفون:* ${phone}%0A`;
+                whatsappMsg += `*المحافظة:* ${gov}%0A`;
+                whatsappMsg += `*العنوان:* ${address}%0A%0A`;
+                whatsappMsg += `*المنتجات المطلوبة:*%0A`;
+                
+                cart.forEach(i => {
+                    whatsappMsg += `- ${i.name} (عدد ${i.qty}) -> ${i.price * i.qty} ج.م%0A`;
+                });
+                
+                whatsappMsg += `%0A*إجمالي الحساب:* ${totalVal} ج.م%0A`;
+                whatsappMsg += `*طريقة الدفع:* ${paymentText}`;
+
+                // تفريغ السلة وتوجيه العميل
+                cart = [];
+                localStorage.removeItem('shelby_cart');
+                updateCartUI();
+                hideCheckoutView();
+
+                const myPhoneNumber = "201200000000"; // رقمك الحقيقي لاستقبال رسائل الفواتير والطلبات
+                window.open(`https://wa.me/${myPhoneNumber}?text=${whatsappMsg}`, '_blank');
+
+            } catch(err) {
+                alert("حدث خطأ أثناء إرسال طلبك، يرجى المحاولة مجدداً.");
+            }
+        };
 
         window.showPrivacy = function() {
-            alert("سياسة خصوصية شلبي ستور:\n\nجميع بيانات العملاء، أرقام الهواتف، وتفاصيل الطلبات يتم تشفيرها والتعامل معها بسرية مطلقة لضمان تجربة تسوق آمنة وفاخرة تليق بكم.");
-        }
+            alert("سياسة خصوصية شلبي ستور:\n\nجميع بيانات العملاء، أرقام الهواتف، وتفاصيل الطلبات يتم تشفيرها والتعامل معها بسرية مطلقة لضمان تجربة تسوق آمنة تليق بكم.");
+        };
     </script>
 </head>
 <body>
 
+    <!-- دخلة نتفلكس الفاخرة -->
     <div id="splash-screen">
         <div class="netflix-animation">SHELBY STORE</div>
     </div>
 
-    <header>
-        <a href="#" class="logo">SHELBY</a>
-        <nav>
-            <a href="#shop">المعروضات</a>
-            <a href="#" onclick="showPrivacy()">الخصوصية</a>
-        </nav>
-        <button class="cart-btn" onclick="alert('سلتك الفاخرة فارغة حالياً، أضف المنتجات للطلب مباشرة عبر الواتساب.')">السلة</button>
-    </header>
-
-    <div class="categories-nav">
-        <button class="cat-chip active" onclick="filterCategory('all')">كل المعروضات</button>
-        <button class="cat-chip" onclick="filterCategory('girls_acc')">اكسسوارات بنات</button>
-        <button class="cat-chip" onclick="filterCategory('boys_acc')">اكسسوارات شباب</button>
-        <button class="cat-chip" onclick="filterCategory('gifts')">بوكسات هدايا</button>
-        <button class="cat-chip" onclick="filterCategory('perfumes')">عطور فاخرة</button>
-        <button class="cat-chip" onclick="filterCategory('makeup')">ميك أب</button>
-        <button class="cat-chip" onclick="filterCategory('detergents')">منظفات</button>
-        <button class="cat-chip" onclick="filterCategory('kids')">مستلزمات الأطفال</button>
-        <button class="cat-chip" onclick="filterCategory('skincare_girls')">عناية بالبشرة والجسم بنات</button>
-        <button class="cat-chip" onclick="filterCategory('skincare_boys')">عناية بالبشرة والجسم شباب</button>
+    <!-- 3. شريط السلة الجانبي -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> سلتك الفاخرة (<span class="cart-count">0</span>)</h3>
+            <span style="cursor:pointer; font-size:1.5rem;" onclick="toggleCart(false)">&times;</span>
+        </div>
+        <div class="cart-items-list" id="cart-items-list">
+            <!-- المنتجات المضافة تظهر هنا -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span id="cart-total-val">0 ج.م</span>
+            </div>
+            <button class="checkout-btn" onclick="showCheckoutView()">الانتقال لإتمام الطلب</button>
+        </div>
     </div>
 
-    <main class="main-container" id="shop">
-        <div class="products-grid" id="products-wrapper">
-            <!-- يتم التحميل حياً ومباشرة من قاعدة بياناتك بالتوافق التام مع لوحة التحكم -->
+    <!-- الواجهة الأمامية للمتجر -->
+    <div id="store-front-view">
+        <header>
+            <div class="header-top">
+                <a href="#" class="logo">SHELBY</a>
+                <div class="header-actions">
+                    <button class="cart-btn" onclick="toggleCart(true)">
+                        <i class="fa-solid fa-cart-shopping"></i> السلة
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+            <!-- 1. شريط البحث العلوي -->
+            <div class="search-container">
+                <input type="text" id="search-bar" class="search-input" placeholder="ابحث عن منتجك الفاخر..." oninput="triggerSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </header>
+
+        <!-- 1. بانر العروض المميزة المتنقل -->
+        <div class="hero-banner">
+            <h1>تشكيلة شلبي الفاخرة 2026</h1>
+            <p>أرقى العطور الملكية، بوكسات الهدايا الاستثنائية، ومنتجات العناية المصممة لك خصيصاً بأعلى معايير الجودة.</p>
         </div>
-    </main>
+
+        <div class="categories-nav">
+            <button class="cat-chip active" onclick="filterCategory('all')">كل المعروضات</button>
+            <button class="cat-chip" onclick="filterCategory('girls_acc')">اكسسوارات بنات</button>
+            <button class="cat-chip" onclick="filterCategory('boys_acc')">اكسسوارات شباب</button>
+            <button class="cat-chip" onclick="filterCategory('gifts')">بوكسات هدايا</button>
+            <button class="cat-chip" onclick="filterCategory('perfumes')">عطور فاخرة</button>
+            <button class="cat-chip" onclick="filterCategory('makeup')">ميك أب</button>
+            <button class="cat-chip" onclick="filterCategory('detergents')">منظفات</button>
+            <button class="cat-chip" onclick="filterCategory('kids')">مستلزمات الأطفال</button>
+            <button class="cat-chip" onclick="filterCategory('skincare_girls')">عناية بالبشرة بنات</button>
+            <button class="cat-chip" onclick="filterCategory('skincare_boys')">عناية بالبشرة شباب</button>
+        </div>
+
+        <main class="main-container" id="shop">
+            <h2 class="section-title">المعروضات المتوفرة</h2>
+            <div class="products-grid" id="products-wrapper">
+                <!-- جلب المنتجات تلقائياً من الفايربيز مع الفحص الذكي -->
+            </div>
+        </main>
+    </div>
+
+    <!-- 3 & 4. واجهة الدفع وإتمام الشحن المخصصة لمصر -->
+    <div id="checkout-view" class="main-container">
+        <button class="buy-btn" style="width:auto; margin-bottom:20px;" onclick="hideCheckoutView()"><i class="fa-solid fa-arrow-right"></i> العودة للمتجر</button>
+        <h2 class="section-title">إتمام الشحن والطلب الملكي</h2>
+        
+        <div class="checkout-grid">
+            <form onsubmit="submitOrder(event)">
+                <h3 style="color:var(--gold-royal); margin-bottom:15px;">بيانات المستلم</h3>
+                <div class="form-group">
+                    <label>الاسم بالكامل *</label>
+                    <input type="text" id="cust-name" class="form-control" placeholder="اسمك الكريم ثلاثي" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم التليفون (واتساب نشط) *</label>
+                    <input type="tel" id="cust-phone" class="form-control" placeholder="رقم الموبايل للتواصل معك" required>
+                </div>
+                <div class="form-group">
+                    <label>المحافظة *</label>
+                    <select id="cust-gov" class="form-control">
+                        <option value="الدقهلية">الدقهلية</option>
+                        <option value="القاهرة">القاهرة</option>
+                        <option value="الجيزة">الجيزة</option>
+                        <option value="الإسكندرية">الإسكندرية</option>
+                        <option value="القليوبية">القليوبية</option>
+                        <option value="الغربية">الغربية</option>
+                        <option value="المنوفية">المنوفية</option>
+                        <option value="الشرقية">الشرقية</option>
+                        <option value="دمياط">دمياط</option>
+                        <option value="باقي المحافظات">محافظة أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل (المركز/المدينة، الشارع، علامة مميزة) *</label>
+                    <input type="text" id="cust-address" class="form-control" placeholder="مثال: بلقاس - بجوار مسجد.." required>
+                </div>
+
+                <!-- 4. خيارات الدفع المحلية بمصر -->
+                <h3 style="color:var(--gold-royal); margin-top:25px; margin-bottom:15px;">طريقة الدفع المفضلة</h3>
+                <div class="payment-methods-wrap">
+                    <div class="payment-option selected" onclick="selectPayment('cod')">
+                        <i class="fa-solid fa-money-bill-wave" style="color: #27ae60;"></i>
+                        <div>
+                            <strong>كاش عند الاستلام (COD)</strong>
+                            <p style="font-size:0.8rem; color:var(--gray-noble);">الدفع نقداً للمندوب فور فحص ومعاينة الشحنة</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('wallet')">
+                        <i class="fa-solid fa-mobile-screen-button" style="color: #e74c3c;"></i>
+                        <div>
+                            <strong>فودافون كاش / انستاباي Instapay</strong>
+                            <p style="font-size:0.8rem; color:var(--gray-noble);">تحويل فوري قبل الشحن مسبقاً</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="wallet-info-box" style="display:none; background:rgba(231,76,60,0.1); border:1px solid #e74c3c; padding:15px; border-radius:6px; margin-top:12px;">
+                    <p style="font-size:0.9rem; color:#fff;">برجاء تحويل المبلغ الكلي إلى رقم فودافون كاش التالي: <strong>01200000000</strong> أو عبر عنوان انستاباي وإرفاق اللقطة عند فتح المحادثة لتأكيد شحن طلبك الفاخر فوراً.</p>
+                </div>
+
+                <button type="submit" class="checkout-btn" style="margin-top:25px;">تأكيد طلبك عبر واتساب <i class="fa-brands fa-whatsapp"></i></button>
+            </form>
+
+            <div style="background:#0f0f0f; border:1px solid rgba(251,215,122,0.1); padding:20px; border-radius:6px; height:fit-content;">
+                <h3 style="color:var(--gold-royal); margin-bottom:15px;">ملخص طلبك الملكي</h3>
+                <div id="checkout-summary-list" style="border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:15px; margin-bottom:15px;">
+                      <!-- الفواتير تضاف هنا -->
+                </div>
+                <div class="total-row" style="font-size:1.4rem;">
+                    <span>إجمالي حسابك:</span>
+                    <span id="checkout-total-val" style="color:var(--gold-royal);">0 ج.م</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة منبثقة لتفاصيل المنتج الفردي (Modal) -->
+    <div class="modal" id="product-modal" onclick="closeProductModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div class="product-details-view">
+                <div class="details-img-wrap">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="details-info-wrap">
+                    <h2 id="modal-title">اسم المنتج الفاخر</h2>
+                    <span class="stock-badge" id="modal-stock">المتاح بالمخزن</span>
+                    <p class="details-desc" id="modal-desc">وصف كامل يعبر عن فخامة محتوى المنتج وسعره وتفاصيله الممتازة...</p>
+                    <div class="price-container">
+                        <span class="current-price" id="modal-price">0 ج.م</span>
+                        <span class="old-price" id="modal-old-price">0 ج.م</span>
+                    </div>
+                    
+                    <div class="qty-selector">
+                        <label>الكمية المطلوبة:</label>
+                        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <input type="text" id="qty-val" class="qty-input" value="1" readonly>
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+
+                    <button class="buy-btn" onclick="addToCart()"><i class="fa-solid fa-cart-plus"></i> إضافة للسلة الفاخرة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. أقسام الثقة والسياسات لرفع معدل الشراء وضمان المصداقية -->
+    <div class="trust-sections">
+        <div class="trust-box">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <h4>شحن لكافة المحافظات</h4>
+            <p>توصيل لباب بيتك بأسعار مخفضة وسرعة فائقة تليق بعملاء شلبي المميزين.</p>
+        </div>
+        <div class="trust-box">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h4>سياسة استرجاع 14 يوم</h4>
+            <p>ثقتكم غايتنا. يمكنك استبدال أو استرجاع منتجك بسهولة تامة خلال 14 يوماً وفق الشروط.</p>
+        </div>
+        <div class="trust-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h4>سرية وأمان تام</h4>
+            <p>بياناتك وتفاصيل شحنتك تعامل بسرية وأمان مطلق عبر تشفير أنظمتنا الخاصة.</p>
+        </div>
+    </div>
 
     <footer>
         <div class="footer-content">
