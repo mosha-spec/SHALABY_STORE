@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SHELBY STORE | شلبي ستور</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:ital,wght=1,600&display=swap" rel="stylesheet">
     <style>
         :root {
             --main-bg: #050505;
@@ -114,12 +114,18 @@
         /* الأقسام المحددة بالكامل */
         .categories-nav {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 12px;
             padding: 20px 5%;
-            flex-wrap: wrap;
+            overflow-x: auto;
+            white-space: nowrap;
             background: rgba(17, 17, 17, 0.5);
             border-bottom: 1px solid rgba(255,255,255,0.02);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            display: none;
         }
 
         .cat-chip {
@@ -131,6 +137,8 @@
             cursor: pointer;
             transition: all 0.3s;
             font-size: 0.9rem;
+            display: inline-block;
+            flex-shrink: 0;
         }
 
         .cat-chip.active, .cat-chip:hover {
@@ -224,8 +232,19 @@
         .product-name {
             font-size: 1.1rem;
             color: var(--white-premium);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: 400;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--gray-noble);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .price-container {
@@ -330,7 +349,7 @@
                 setTimeout(() => splash.style.display = 'none', 1000);
             }, 3500);
 
-            // احتساب الزيارة الحقيقية في التحليلات
+            // احتساب الزيارة الحقيقية لعداد تحليلات لوحة التحكم
             const statsRef = doc(db, "analytics", "store_stats");
             updateDoc(statsRef, { totalViews: increment(1) }).catch(() => {});
             
@@ -342,7 +361,7 @@
         function loadLiveProducts(filterCat) {
             currentActiveCategory = filterCat;
             
-            // تحديث تصميم الأزرار النشطة
+            // تحديث تصميم الأزرار النشطة للتشيبس بقائمة الأقسام
             document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
             const activeBtn = document.querySelector(`[onclick="filterCategory('${filterCat}')"]`);
             if(activeBtn) activeBtn.classList.add('active');
@@ -357,6 +376,9 @@
                     const p = docSnap.data();
                     const pId = docSnap.id;
                     
+                    // 1. الفحص الذكي: لو المنتج حالته مخفية/نفذت أو كميته بالكامل 0 لا يظهر للزبون نهائياً
+                    if(p.status === 'out' || parseInt(p.stock) <= 0) return;
+                    
                     if(filterCat !== 'all' && p.category !== filterCat) return;
                     hasProducts = true;
 
@@ -365,11 +387,13 @@
                     
                     let imageArea = p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div class="shelby-placeholder">SHELBY STORE</div>`;
                     let oldPriceArea = p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : '';
+                    let descriptionArea = p.desc ? `<p class="product-desc">${p.desc}</p>` : '';
 
                     card.innerHTML = `
                         <div class="product-image-container">${imageArea}</div>
                         <div class="product-info">
                             <h3 class="product-name">${p.name}</h3>
+                            ${descriptionArea}
                             <div class="price-container">
                                 <span class="current-price">${p.price} ج.م</span>
                                 ${oldPriceArea}
@@ -388,32 +412,35 @@
         window.filterCategory = loadLiveProducts;
 
         window.orderViaWhatsApp = function(id, name, price) {
-            // تسجيل إحصائيات الأكثر طلباً
+            // تسجيل إحصائيات الأكثر طلباً للوحة التحكم
             const prodRef = doc(db, "products", id);
-            updateDoc(prodRef, { totalOrders: increment(1) });
+            updateDoc(prodRef, { totalOrders: increment(1) }).catch(() => {});
 
-            // تتبع وتحليل العميل الأكثر وفاءً
+            // 2. تحسين تجربة العميل: التحقق من وجود اسم مخزن مسبقاً لمنع النوافذ المنبثقة المزعجة
             let customerName = localStorage.getItem('shelby_customer_name');
             if (!customerName) {
-                customerName = prompt("برجاء كتابة الاسم الكريم لتأكيد طلبك وفلترة بياناتك كعميل مميز:");
-                if(customerName) localStorage.setItem('shelby_customer_name', customerName);
+                customerName = prompt("مرحباً بك في شلبي ستور! فضلاً اكتب الاسم الكريم لتأكيد طلبك وتجهيزه باسمك الفاخر:");
+                if(customerName && customerName.trim() !== "") {
+                    localStorage.setItem('shelby_customer_name', customerName.trim());
+                } else {
+                    customerName = "عميل مميز";
+                }
             }
             
-            if (customerName) {
-                const date = new Date();
-                const currentMonthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-                
-                const custRef = doc(db, "customers", `${customerName}_${currentMonthYear}`);
-                setDoc(custRef, { 
-                    name: customerName, 
-                    orderCount: increment(1),
-                    period: currentMonthYear,
-                    year: String(date.getFullYear())
-                }, { merge: true });
-            }
+            // تسجيل بيانات العميل وربطه بعداد قاعدة بيانات لوحة الإدارة
+            const date = new Date();
+            const currentMonthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+            
+            const custRef = doc(db, "customers", `${customerName}_${currentMonthYear}`);
+            setDoc(custRef, { 
+                name: customerName, 
+                orderCount: increment(1),
+                period: currentMonthYear,
+                year: String(date.getFullYear())
+            }, { merge: true }).catch(() => {});
 
-            const phoneNumber = "201200000000"; // ضع رقمك الحقيقي هنا بالترميز الدولي
-            const message = `طلب جديد من متجر شلبي ستور الفاخر %0Aالمنتج: ${name}%0Aالسعر: ${price} ج.م`;
+            const phoneNumber = "201200000000"; // ضع رقمك الحقيقي هنا بالترميز الدولي لاستقبال الرسائل
+            const message = `طلب جديد من متجر شلبي ستور الفاخر %0Aالاسم: ${customerName}%0Aالمنتج: ${name}%0Aالسعر: ${price} ج.م`;
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
@@ -452,7 +479,7 @@
 
     <main class="main-container" id="shop">
         <div class="products-grid" id="products-wrapper">
-            <!-- يتم التحميل حياً ومباشرة من قاعدة بياناتك -->
+            <!-- يتم التحميل حياً ومباشرة من قاعدة بياناتك بالتوافق التام مع لوحة التحكم -->
         </div>
     </main>
 
