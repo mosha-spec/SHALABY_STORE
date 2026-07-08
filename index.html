@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHELBY STORE | شلبي ستور</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #050505;
+            --card-bg: rgba(17, 17, 17, 0.85);
+            --gold-royal: #C9A227;
+            --gold-glow: #F5D77A;
+            --white-premium: #F8F6F0;
+            --gray-noble: #8A8A8A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--main-bg);
+            color: var(--white-premium);
+            overflow-x: hidden;
+        }
+
+        /* دخلة نتفلكس الفاخرة */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        .netflix-animation {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--gold-royal);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-style: italic;
+            animation: zoomOutBlur 3.5s forwards;
+            text-shadow: 0 0 20px rgba(201, 162, 39, 0.6);
+        }
+
+        @keyframes zoomOutBlur {
+            0% { transform: scale(0.6); filter: blur(10px); opacity: 0; }
+            30% { transform: scale(1); filter: blur(0); opacity: 1; }
+            70% { transform: scale(1.05); filter: blur(0); opacity: 1; letter-spacing: 10px; }
+            100% { transform: scale(1.2); filter: blur(5px); opacity: 0; }
+        }
+
+        /* الهيدر الفاخر */
+        header {
+            background-color: var(--main-bg);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold-royal);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: var(--white-premium);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-glow);
+        }
+
+        .cart-btn {
+            background: none;
+            border: 1px solid var(--gold-royal);
+            color: var(--gold-royal);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--gold-royal);
+            color: #000;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        /* الأقسام المحددة بالكامل */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 5%;
+            flex-wrap: wrap;
+            background: rgba(17, 17, 17, 0.5);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .cat-chip {
+            background: none;
+            border: 1px solid rgba(138, 138, 138, 0.4);
+            color: var(--white-premium);
+            padding: 8px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .cat-chip.active, .cat-chip:hover {
+            border-color: var(--gold-royal);
+            color: var(--gold-royal);
+            background: rgba(201, 162, 39, 0.05);
+        }
+
+        .main-container {
+            padding: 40px 5%;
+            min-height: 50vh;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* كروت المنتجات والحركات الناعمة */
+        .product-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s, border-color 0.4s;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(201, 162, 39, 0.12);
+            border-color: rgba(201, 162, 39, 0.25);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #0d0d0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.04) rotate(0.5deg);
+        }
+
+        /* بديل الصورة شلبي ستور النصي */
+        .shelby-placeholder {
+            font-family: 'Playfair Display', serif;
+            color: rgba(201, 162, 39, 0.3);
+            font-size: 1.5rem;
+            text-align: center;
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: bold;
+            animation: subtleGlow 3s infinite alternate;
+        }
+
+        @keyframes subtleGlow {
+            from { text-shadow: 0 0 5px rgba(201,162,39,0); }
+            to { text-shadow: 0 0 10px rgba(201,162,39,0.2); }
+        }
+
+        .product-info {
+            margin-top: 15px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            color: var(--white-premium);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            color: var(--gold-royal);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .old-price {
+            color: var(--gray-noble);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--gold-royal);
+            color: var(--white-premium);
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .buy-btn:hover {
+            background: var(--gold-royal);
+            color: #000;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .no-products-msg {
+            text-align: center;
+            color: var(--gray-noble);
+            padding: 40px;
+            width: 100%;
+            grid-column: 1 / -1;
+            font-weight: 300;
+        }
+
+        /* الفوتر وسياسة الخصوصية */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 40px 5%;
+            background: #020202;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: var(--gray-noble);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-links a {
+            color: var(--white-premium);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-royal);
+        }
+    </style>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // كود الاتصال الحقيقي بقاعدة بياناتك الخاصة
+        const firebaseConfig = {
+            apiKey: "AIzaSyAki3GhswS9ge2WsyMXD45QesHZtyaulm8",
+            authDomain: "hsalaby-store.firebaseapp.com",
+            projectId: "hsalaby-store",
+            storageBucket: "hsalaby-store.firebasestorage.app",
+            messagingSenderId: "280796091483",
+            appId: "1:280796091483:web:ee5aded0069ce2f3279b7e",
+            measurementId: "G-J71XPE6WNL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                setTimeout(() => splash.style.display = 'none', 1000);
+            }, 3500);
+
+            // احتساب الزيارة الحقيقية في التحليلات
+            const statsRef = doc(db, "analytics", "store_stats");
+            updateDoc(statsRef, { totalViews: increment(1) }).catch(() => {});
+            
+            loadLiveProducts('all');
+        });
+
+        let currentActiveCategory = 'all';
+
+        function loadLiveProducts(filterCat) {
+            currentActiveCategory = filterCat;
+            
+            // تحديث تصميم الأزرار النشطة
+            document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.querySelector(`[onclick="filterCategory('${filterCat}')"]`);
+            if(activeBtn) activeBtn.classList.add('active');
+
+            const wrapper = document.getElementById('products-wrapper');
+            
+            onSnapshot(collection(db, "products"), (snapshot) => {
+                wrapper.innerHTML = '';
+                let hasProducts = false;
+
+                snapshot.forEach((docSnap) => {
+                    const p = docSnap.data();
+                    const pId = docSnap.id;
+                    
+                    if(filterCat !== 'all' && p.category !== filterCat) return;
+                    hasProducts = true;
+
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    
+                    let imageArea = p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div class="shelby-placeholder">SHELBY STORE</div>`;
+                    let oldPriceArea = p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : '';
+
+                    card.innerHTML = `
+                        <div class="product-image-container">${imageArea}</div>
+                        <div class="product-info">
+                            <h3 class="product-name">${p.name}</h3>
+                            <div class="price-container">
+                                <span class="current-price">${p.price} ج.م</span>
+                                ${oldPriceArea}
+                            </div>
+                            <button class="buy-btn" onclick="orderViaWhatsApp('${pId}', '${p.name}', '${p.price}')">اطلب عبر واتساب</button>
+                        </div>
+                    `;
+                    wrapper.appendChild(card);
+                });
+
+                if(!hasProducts) {
+                    wrapper.innerHTML = `<div class="no-products-msg">لا توجد منتجات متوفرة حالياً في هذا القسم.</div>`;
+                }
+            });
+        }
+        window.filterCategory = loadLiveProducts;
+
+        window.orderViaWhatsApp = function(id, name, price) {
+            // تسجيل إحصائيات الأكثر طلباً
+            const prodRef = doc(db, "products", id);
+            updateDoc(prodRef, { totalOrders: increment(1) });
+
+            // تتبع وتحليل العميل الأكثر وفاءً
+            let customerName = localStorage.getItem('shelby_customer_name');
+            if (!customerName) {
+                customerName = prompt("برجاء كتابة الاسم الكريم لتأكيد طلبك وفلترة بياناتك كعميل مميز:");
+                if(customerName) localStorage.setItem('shelby_customer_name', customerName);
+            }
+            
+            if (customerName) {
+                const date = new Date();
+                const currentMonthYear = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                
+                const custRef = doc(db, "customers", `${customerName}_${currentMonthYear}`);
+                setDoc(custRef, { 
+                    name: customerName, 
+                    orderCount: increment(1),
+                    period: currentMonthYear,
+                    year: String(date.getFullYear())
+                }, { merge: true });
+            }
+
+            const phoneNumber = "201200000000"; // ضع رقمك الحقيقي هنا بالترميز الدولي
+            const message = `طلب جديد من متجر شلبي ستور الفاخر %0Aالمنتج: ${name}%0Aالسعر: ${price} ج.م`;
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        window.showPrivacy = function() {
+            alert("سياسة خصوصية شلبي ستور:\n\nجميع بيانات العملاء، أرقام الهواتف، وتفاصيل الطلبات يتم تشفيرها والتعامل معها بسرية مطلقة لضمان تجربة تسوق آمنة وفاخرة تليق بكم.");
+        }
+    </script>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="netflix-animation">SHELBY STORE</div>
+    </div>
+
+    <header>
+        <a href="#" class="logo">SHELBY</a>
+        <nav>
+            <a href="#shop">المعروضات</a>
+            <a href="#" onclick="showPrivacy()">الخصوصية</a>
+        </nav>
+        <button class="cart-btn" onclick="alert('سلتك الفاخرة فارغة حالياً، أضف المنتجات للطلب مباشرة عبر الواتساب.')">السلة</button>
+    </header>
+
+    <div class="categories-nav">
+        <button class="cat-chip active" onclick="filterCategory('all')">كل المعروضات</button>
+        <button class="cat-chip" onclick="filterCategory('girls_acc')">اكسسوارات بنات</button>
+        <button class="cat-chip" onclick="filterCategory('boys_acc')">اكسسوارات شباب</button>
+        <button class="cat-chip" onclick="filterCategory('gifts')">بوكسات هدايا</button>
+        <button class="cat-chip" onclick="filterCategory('perfumes')">عطور فاخرة</button>
+        <button class="cat-chip" onclick="filterCategory('makeup')">ميك أب</button>
+        <button class="cat-chip" onclick="filterCategory('detergents')">منظفات</button>
+        <button class="cat-chip" onclick="filterCategory('kids')">مستلزمات الأطفال</button>
+        <button class="cat-chip" onclick="filterCategory('skincare_girls')">عناية بالبشرة والجسم بنات</button>
+        <button class="cat-chip" onclick="filterCategory('skincare_boys')">عناية بالبشرة والجسم شباب</button>
+    </div>
+
+    <main class="main-container" id="shop">
+        <div class="products-grid" id="products-wrapper">
+            <!-- يتم التحميل حياً ومباشرة من قاعدة بياناتك -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 style="color: var(--gold-royal); margin-bottom: 15px; font-family: 'Playfair Display', serif;">SHELBY STORE</h3>
+                <p>الأناقة، الفخامة، والتحكم الذكي المتكامل.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" onclick="showPrivacy()">سياسة الخصوصية والأمان</a>
+                <a href="https://wa.me/201200000000" target="_blank">التواصل المباشر مع شلبي</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; color: #555; font-size: 0.8rem;">
+            جميع الحقوق محفوظة لـ شلبي ستور &copy; 2026
+        </p>
+    </footer>
+
+</body>
+</html>
