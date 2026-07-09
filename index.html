@@ -462,6 +462,17 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        // دالة حماية لتفادي كسر الواجهة أو ثغرات XSS من بيانات المنتج
+        function escapeHtml(str) {
+            if(str === undefined || str === null) return '';
+            return String(str)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
         // متغيرات النظام الداخلي
         let allProducts = [];
         let cart = JSON.parse(localStorage.getItem('shelby_cart')) || [];
@@ -516,13 +527,13 @@
                 card.className = 'product-card';
                 card.onclick = () => openProductModal(p);
 
-                let imageArea = p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div style="color:var(--gold-royal); font-style:italic;">SHELBY STORE</div>`;
+                let imageArea = p.img ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}">` : `<div style="color:var(--gold-royal); font-style:italic;">SHELBY STORE</div>`;
                 let oldPriceArea = p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : '';
 
                 card.innerHTML = `
                     <div class="product-image-container">${imageArea}</div>
                     <div class="product-info">
-                        <h3 class="product-name">${p.name}</h3>
+                        <h3 class="product-name">${escapeHtml(p.name)}</h3>
                         <div class="price-container">
                             <span class="current-price">${p.price} ج.م</span>
                             ${oldPriceArea}
@@ -632,9 +643,9 @@
                 const row = document.createElement('div');
                 row.className = 'cart-item';
                 row.innerHTML = `
-                    <img src="${item.img || ''}">
+                    <img src="${escapeHtml(item.img || '')}">
                     <div class="cart-item-info">
-                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-title">${escapeHtml(item.name)}</div>
                         <div class="cart-item-price">${item.price} ج.م</div>
                         <div style="margin-top:5px; display:flex; align-items:center; gap:5px;">
                             <button class="qty-btn" style="width:22px; height:22px;" onclick="updateCartQty('${item.id}', -1)">-</button>
@@ -644,9 +655,12 @@
                     </div>
                     <button class="remove-item" onclick="updateCartQty('${item.id}', -${item.qty})"><i class="fa-solid fa-trash"></i></button>
                 `;
-                list.appendChild(item);
                 list.appendChild(row);
             });
+
+            if(cart.length === 0) {
+                list.innerHTML = `<div style="text-align:center; color:var(--gray-noble); padding:30px 0;">سلتك فارغة حالياً</div>`;
+            }
 
             countBadges.forEach(b => b.innerText = count);
             document.getElementById('cart-total-val').innerText = `${total} ج.م`;
@@ -655,7 +669,7 @@
             // تحديث جدول مراجعة الفاتورة في صفحة الدفع
             const summary = document.getElementById('checkout-summary-list');
             if(summary) {
-                summary.innerHTML = cart.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>${i.name} (×${i.qty})</span><span>${i.price * i.qty} ج.م</span></div>`).join('');
+                summary.innerHTML = cart.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>${escapeHtml(i.name)} (×${i.qty})</span><span>${i.price * i.qty} ج.م</span></div>`).join('');
             }
         }
 
@@ -713,7 +727,6 @@
 
             // تحديث بيانات وإحصائيات العميل بقاعدة البيانات
             const date = new Date();
-            const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
             const orderId = `S_ORD_${Date.now()}`;
 
             try {
@@ -731,12 +744,14 @@
                     date: date.toISOString()
                 });
 
-                // ربط إحصائيات العميل الوفي
-                await setDoc(doc(db, "customers", `${name}_${monthStr}`), {
+                // ربط إحصائيات العميل الوفي (باستخدام رقم الهاتف كمعرف فريد لتفادي تكرار الأسماء)
+                const customerKey = phone.replace(/\D/g, '') || name;
+                await setDoc(doc(db, "customers", customerKey), {
                     name: name,
+                    phone: phone,
                     orderCount: increment(1),
-                    period: monthStr,
-                    year: String(date.getFullYear())
+                    totalSpent: increment(totalVal),
+                    lastOrderDate: date.toISOString()
                 }, { merge: true });
 
                 // تجهيز رسالة الواتساب الفاخرة
